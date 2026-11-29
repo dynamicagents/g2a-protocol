@@ -164,7 +164,7 @@ npm run verify:exports
 `npm test` alone will not catch a type error — vitest transpiles specs without
 typechecking them — so run `check` before pushing.
 
-Node 24, matching `.nvmrc` and every sibling repo. The published output is plain
+Node 26, matching `.nvmrc` and every sibling repo. The published output is plain
 ES2022 and would run on much less, but a looser `engines` would only invite a
 consumer onto a Node the rest of the toolchain does not support.
 
