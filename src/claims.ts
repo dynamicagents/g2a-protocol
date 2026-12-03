@@ -64,16 +64,20 @@ export const TENANT_CLAIM = "https://dynamicagents.dev/tenant";
  * end user. Any end user travels unverified, inline in the message text: the
  * issuer deliberately excludes it from the signed claim so a remote agent
  * cannot read the full caller auth context.
+ *
+ * It names the caller and nothing about how the issuer is organized internally.
+ * A `workspaceId` rode here until 0.7.0, describing whatever the issuing
+ * gatekeeper partitioned by — which no verifier could interpret, since only the
+ * issuer knew what one was, and which the only issuer stopped having. Anything
+ * a verifier cannot act on belongs in the key or not on the wire at all.
  */
 export interface RemoteIdentity {
-  /** Canonical instance key, e.g. `remote:7:analytics`. Used as `sub`. */
+  /** Canonical instance key, e.g. `remote:analytics`. Used as `sub`. */
   key: string;
   /** Registry name of the logical agent instance. */
   name: string;
   /** Where the caller runs — `"remote"` on every dispatch to a remote agent. */
   kind: string;
-  /** Workspace the calling agent instance belongs to. */
-  workspaceId: number;
 }
 
 /**
@@ -91,14 +95,12 @@ export interface RemoteIdentity {
  * required field to one side fails a test instead of a deployment.
  */
 export interface GatekeeperIdentity {
-  /** Canonical instance key, e.g. `remote:7:analytics`. */
+  /** Canonical instance key, e.g. `remote:analytics`. */
   key?: string;
   /** Registry name of the logical agent instance. */
   name?: string;
   /** Dispatch kind of the caller. */
   kind?: string;
-  /** Workspace the calling agent instance belongs to. */
-  workspaceId?: number | null;
 }
 
 /**
