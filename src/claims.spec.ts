@@ -72,10 +72,9 @@ describe("the signing algorithm", () => {
 
 describe("building a token's claims", () => {
   const identity: RemoteIdentity = {
-    key: "remote:7:analytics",
+    key: "remote:analytics",
     name: "Analytics",
-    kind: "remote",
-    workspaceId: 7
+    kind: "remote"
   };
 
   it("puts each value under the claim that owns it", () => {
@@ -108,9 +107,9 @@ describe("reading claims off a verified payload", () => {
   });
 
   it("returns an empty identity when the claim is not an object", () => {
-    expect(
-      readIdentityClaim({ [IDENTITY_CLAIM]: "remote:7:analytics" })
-    ).toEqual({});
+    expect(readIdentityClaim({ [IDENTITY_CLAIM]: "remote:analytics" })).toEqual(
+      {}
+    );
     expect(readIdentityClaim({ [IDENTITY_CLAIM]: null })).toEqual({});
     expect(readIdentityClaim({ [IDENTITY_CLAIM]: 7 })).toEqual({});
   });
@@ -158,5 +157,19 @@ describe("the mint and verify shapes", () => {
     // and a signature proves the payload was not altered, never that it was
     // well-formed.
     expectTypeOf<Record<string, never>>().toExtend<GatekeeperIdentity>();
+  });
+
+  it("names the caller, and nothing about how the issuer is organized", () => {
+    // Spelled out rather than derived, like every other assertion here: a field
+    // added to either side has to be typed twice, and the second time is when
+    // "can a verifier act on this?" gets asked. `workspaceId` could not be —
+    // only the issuer knew what one was — and it left in 0.7.0, which both
+    // consumers had to ship.
+    expectTypeOf<keyof RemoteIdentity>().toEqualTypeOf<
+      "key" | "name" | "kind"
+    >();
+    expectTypeOf<keyof GatekeeperIdentity>().toEqualTypeOf<
+      "key" | "name" | "kind"
+    >();
   });
 });
