@@ -18,9 +18,9 @@ describe("the message text bound", () => {
     // Spelled expanded rather than as `256 * 1024`, so this is an independent
     // statement of the value and not a copy of the expression that defines it.
     //
-    // The other side of the pin is `MAX_INBOUND_TEXT_BYTES` in
-    // `@dynamicagents/core`, `src/a2a/parts.ts`, which throws `InboundPartError`
-    // past it. That core cannot be imported here to compare against is the whole
+    // The other side of the pin is `src/a2a/parts.ts` in
+    // `@dynamicagents/agents-core`, which refuses a message past it. That
+    // agents-core cannot be imported here to compare against is the whole
     // reason this constant moved into the contract.
     expect(MAX_MESSAGE_TEXT_BYTES).toBe(262144);
   });
