@@ -10,14 +10,14 @@
 export default {
   exports: {
     /**
-     * The check this package exists for. `@dynamicagents/core` is the agent
-     * runtime and a gatekeeper must not import it, so the two sides of the A2A
-     * wire contract can only share code through something that commits its
-     * consumers to nothing. "Zero dependencies" is therefore not a preference:
-     * it is the property that makes the package safe for both to depend on, and
-     * a promise in a README is not a mechanism. One `import { X } from "jose"`
-     * and the reason to have split this out is gone, silently, in a patch
-     * release.
+     * The check this package exists for. `@dynamicagents/agents-core` is the
+     * agent runtime and a gatekeeper must not import it, so the two sides of
+     * the A2A wire contract can only share code through something that commits
+     * its consumers to nothing. "Zero dependencies" is therefore not a
+     * preference: it is the property that makes the package safe for both to
+     * depend on, and a promise in a README is not a mechanism. One
+     * `import { X } from "jose"` and the reason to have split this out is gone,
+     * silently, in a patch release.
      */
     zeroDependencies: true
   }

@@ -102,7 +102,7 @@ be a second one of. If the SDK ever exports it, ours should go.
 
 **What either side enforces** stays with that side. The zero-trust verification
 chain — `jku` present → origin allowlist → `iss` origin matches `jku` origin →
-`jwtVerify` pinned to EdDSA — lives in `@dynamicagents/core`, and the
+`jwtVerify` pinned to EdDSA — lives in `@dynamicagents/agents-core`, and the
 mirror-image card and endpoint checks live in the gatekeeper. Neither is
 shared, because they are not the same check, and a shared "verify" helper would
 invite one side to use the other's. This package holds names and pure functions;
@@ -145,8 +145,8 @@ is a minor like any other.
 **0.3.0 is exactly such a release.** The claim namespace moved from
 `https://loopingai.org/*` to `https://dynamicagents.dev/*`, and the package was
 renamed from `@loopingai/a2a-protocol`. A token minted under the old namespace
-reads as an empty tenant under the new one, so `@dynamicagents/core` and
-`slack-gatekeeper` have to adopt it in the same deploy.
+reads as an empty tenant under the new one, so the agent runtime and the
+gatekeeper have to adopt it in the same deploy.
 
 `src/claims.spec.ts` pins every value as a **literal, not a reference** —
 importing a constant and asserting it equals itself tests nothing. Spelling the
