@@ -19,7 +19,7 @@ Subagents run inside an agent's own boundary and are not this protocol. The
 crossing itself speaks A2A — see README.md, "Why `g2a`".
 
 Both sides of every crossing depend on this: `@dynamicagents/agents-core` (the
-agent runtime) and a gatekeeper. A gatekeeper that hosts its own built-in agents
+agent runtime) and a gate. A gate that hosts its own built-in agents
 on agents-core still reaches them across this contract, exactly as it reaches a
 remote one. A package on both sides of every crossing is only safe while
 depending on it costs nothing. Every rule below follows from that one fact.
@@ -45,7 +45,7 @@ package can _do_ something, one side will reach for the other side's version of
 it, and the boundary that made the split worth doing is gone.
 
 The verification chain stays in agents-core. The card and endpoint checks stay
-in the gatekeeper. They are not the same check and must not be made to look
+in the gate. They are not the same check and must not be made to look
 like one.
 
 **3. Nothing the A2A spec already fixes _and exports_.**
@@ -139,10 +139,10 @@ consumer instead.
 | consumer      | depends on this for                                                                                             |
 | ------------- | --------------------------------------------------------------------------------------------------------------- |
 | `agents-core` | verifying inbound tokens, and the human-in-the-loop parts it asks and reads answers in; re-exported from `/a2a` |
-| a gatekeeper  | minting outbound tokens, its `/.well-known/jwks.json`, and rendering and answering those questions              |
+| a gate        | minting outbound tokens, its `/.well-known/jwks.json`, and rendering and answering those questions              |
 
 `agents-core` re-exports these names from `@dynamicagents/agents-core/a2a` so
-agents built on it never install this package directly. A gatekeeper depends on
+agents built on it never install this package directly. A gate depends on
 it directly: it mints with it for every agent it calls, its own built-ins
 included.
 

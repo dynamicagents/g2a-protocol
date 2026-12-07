@@ -146,7 +146,7 @@ is a minor like any other.
 `https://loopingai.org/*` to `https://dynamicagents.dev/*`, and the package was
 renamed from `@loopingai/a2a-protocol`. A token minted under the old namespace
 reads as an empty tenant under the new one, so the agent runtime and the
-gatekeeper have to adopt it in the same deploy.
+gate have to adopt it in the same deploy.
 
 `src/claims.spec.ts` pins every value as a **literal, not a reference** —
 importing a constant and asserting it equals itself tests nothing. Spelling the
