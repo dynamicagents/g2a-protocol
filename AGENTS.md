@@ -13,8 +13,8 @@ rules for prose and comments. Consult it as the general reference rather than
 assuming this file is all of it, because a session started inside this repository
 may never be shown it: each submodule is its own repository root.
 
-`g2a` is _gatekeeper-to-agent_: agents never call each other directly, so every
-call leaving an agent crosses a gatekeeper and stays observable to a human.
+`g2a` is _gate-to-agent_: agents never call each other directly, so every
+call leaving an agent crosses a gate and stays observable to a human.
 Subagents run inside an agent's own boundary and are not this protocol. The
 crossing itself speaks A2A — see README.md, "Why `g2a`".
 
@@ -64,7 +64,7 @@ source of truth to be a second one of.** If the SDK ever exports it, delete ours
 So the test for whether a value belongs here is two questions:
 
 1. **Must two repos spell it identically?** If not, it is local — the
-   gatekeeper's `A2A_ENDPOINT_PATH` is `/a2a` too, but it is a placeholder for
+   gate's `A2A_ENDPOINT_PATH` is `/a2a` too, but it is a placeholder for
    in-process Durable Object cards that nothing on the far side reads, so it
    stays put.
 2. **Can they both import it from somewhere that already owns it?** If yes, they
