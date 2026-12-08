@@ -11,7 +11,7 @@
 
 /**
  * The JWS algorithm for every signature in the Dynamic Agents A2A wire — the
- * gatekeeper identity token, the AgentCard signature, and the push-notification
+ * gate identity token, the AgentCard signature, and the push-notification
  * callback JWT alike.
  *
  * A single value rather than a list, deliberately. Verifiers pin `algorithms:
@@ -60,14 +60,14 @@ export const TENANT_CLAIM = "https://dynamicagents.dev/tenant";
  * The caller identity as an **issuer mints it** — every field known and
  * present.
  *
- * This is the gatekeeper-agent instance that dispatched the call, not the human
+ * This is the gate's agent instance that dispatched the call, not the human
  * end user. Any end user travels unverified, inline in the message text: the
  * issuer deliberately excludes it from the signed claim so a remote agent
  * cannot read the full caller auth context.
  *
  * It names the caller and nothing about how the issuer is organized internally.
  * A `workspaceId` rode here until 0.7.0, describing whatever the issuing
- * gatekeeper partitioned by — which no verifier could interpret, since only the
+ * gate partitioned by — which no verifier could interpret, since only the
  * issuer knew what one was, and which the only issuer stopped having. Anything
  * a verifier cannot act on belongs in the key or not on the wire at all.
  */
@@ -94,7 +94,7 @@ export interface RemoteIdentity {
  * trip sound. `claims.spec.ts` asserts that at the type level, so adding a
  * required field to one side fails a test instead of a deployment.
  */
-export interface GatekeeperIdentity {
+export interface GateIdentity {
   /** Canonical instance key, e.g. `remote:analytics`. */
   key?: string;
   /** Registry name of the logical agent instance. */
@@ -108,10 +108,7 @@ export interface GatekeeperIdentity {
  * payload. Registered claims (`iss`, `aud`, `sub`, `exp`, …) are the signer's
  * business and are not described here.
  */
-export type GatekeeperTokenClaims = Record<
-  typeof IDENTITY_CLAIM,
-  RemoteIdentity
-> &
+export type GateTokenClaims = Record<typeof IDENTITY_CLAIM, RemoteIdentity> &
   Record<typeof TENANT_CLAIM, string>;
 
 /**
@@ -122,10 +119,10 @@ export type GatekeeperTokenClaims = Record<
  * claim keys are spelled by the package that owns them rather than by each
  * caller.
  */
-export function gatekeeperTokenClaims(
+export function gateTokenClaims(
   identity: RemoteIdentity,
   tenant: string
-): GatekeeperTokenClaims {
+): GateTokenClaims {
   return {
     [IDENTITY_CLAIM]: identity,
     [TENANT_CLAIM]: tenant
@@ -143,16 +140,16 @@ export function gatekeeperTokenClaims(
 export function readIdentityClaim(
   payload: Record<string, unknown>,
   claim: string = IDENTITY_CLAIM
-): GatekeeperIdentity {
+): GateIdentity {
   const value = payload[claim];
   // `typeof value === "object"` alone admits `null` and arrays. Both would be
-  // returned typed as a `GatekeeperIdentity` that is not one — harmless at the
+  // returned typed as a `GateIdentity` that is not one — harmless at the
   // `.key` lookup that follows, since it reads `undefined` either way and the
   // caller rejects, but a lie to anything that spreads or enumerates it. This
   // package is the shared definition of the shape; returning a value that does
   // not have it is the one thing it must not do.
   return typeof value === "object" && value !== null && !Array.isArray(value)
-    ? (value as GatekeeperIdentity)
+    ? (value as GateIdentity)
     : {};
 }
 

@@ -1,7 +1,7 @@
 # @dynamicagents/g2a-protocol
 
-The shared source of truth for the Dynamic Agents **gatekeeper-to-agent** wire
-contract, so gatekeepers and agents can't drift apart on claim names, audience
+The shared source of truth for the Dynamic Agents **gate-to-agent** wire
+contract, so gates and agents can't drift apart on claim names, audience
 derivation, or how a question for a human is carried.
 
 Zero dependencies. No cryptography, no runtime, no I/O — names and pure string
@@ -15,13 +15,13 @@ npm install @dynamicagents/g2a-protocol
 import {
   A2A_JWS_ALG,
   audienceFor,
-  gatekeeperTokenClaims,
+  gateTokenClaims,
   jwksUrl,
   readTenantClaim
 } from "@dynamicagents/g2a-protocol";
 
 // Issuing side
-const token = await new SignJWT(gatekeeperTokenClaims(identity, "generic"))
+const token = await new SignJWT(gateTokenClaims(identity, "generic"))
   .setProtectedHeader({ alg: A2A_JWS_ALG, kid, jku: jwksUrl(issuer) })
   .setIssuer(issuer)
   .setAudience(audienceFor(agentEndpoint))
@@ -39,8 +39,8 @@ const tenant = readTenantClaim(payload);
 
 ## Why `g2a`
 
-**Gatekeeper-to-agent.** Agents here never call each other directly. Every call
-that leaves an agent goes through a _gatekeeper_ — the service that mints the
+**Gate-to-agent.** Agents here never call each other directly. Every call
+that leaves an agent goes through a _gate_ — the service that mints the
 token this package describes — so that anything an agent does beyond its own
 boundary stays observable to a human. Direct agent-to-agent traffic would route
 around exactly that, which is why the protocol is not named for it.
@@ -50,7 +50,7 @@ subagents, and those never appear here: they are calls inside one agent's own
 boundary, not an external protocol. `g2a` governs the boundary crossing and
 nothing within it.
 
-What crosses that boundary is still **A2A**. The gatekeeper-to-agent link speaks
+What crosses that boundary is still **A2A**. The gate-to-agent link speaks
 the A2A protocol as specified — this package adds only the authentication
 choices A2A deliberately leaves open (§7.4) and defers to `@a2a-js/sdk` for
 everything the spec already fixes. `g2a` is _who_ may talk to _whom_; `a2a` is
@@ -68,7 +68,7 @@ Nothing in either repo's build noticed, because each side was internally
 consistent.
 
 This package is the contract as one shared artifact, small enough that depending
-on it commits a consumer to nothing at all. That matters most to a gatekeeper
+on it commits a consumer to nothing at all. That matters most to a gate
 that hosts no agents: it should not have to take on an agent runtime to speak
 to one.
 
@@ -103,7 +103,7 @@ be a second one of. If the SDK ever exports it, ours should go.
 **What either side enforces** stays with that side. The zero-trust verification
 chain — `jku` present → origin allowlist → `iss` origin matches `jku` origin →
 `jwtVerify` pinned to EdDSA — lives in `@dynamicagents/agents-core`, and the
-mirror-image card and endpoint checks live in the gatekeeper. Neither is
+mirror-image card and endpoint checks live in the gate. Neither is
 shared, because they are not the same check, and a shared "verify" helper would
 invite one side to use the other's. This package holds names and pure functions;
 holding nothing else is what makes it safe for both to import.

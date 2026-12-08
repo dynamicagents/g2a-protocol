@@ -7,7 +7,7 @@ import { MAX_MESSAGE_TEXT_BYTES } from "./limits.js";
  * where its cost registers.
  *
  * The cost here is a person's answer. The two sides enforce this bound from
- * opposite ends — the gatekeeper before it accepts text, the agent runtime
+ * opposite ends — the gate before it accepts text, the agent runtime
  * before it starts a workflow on it — and a sender whose ceiling is higher than
  * the receiver's sends messages that are refused on arrival, after the question
  * they answered has already been marked answered.

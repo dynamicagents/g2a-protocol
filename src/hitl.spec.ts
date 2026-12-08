@@ -18,7 +18,7 @@ import {
  * Literals, not references, for the reason `claims.spec.ts` gives: a rename has
  * to be typed twice, and the second time is when its cost registers.
  *
- * The cost here is quiet. A renamed `data.type` is a question the gatekeeper
+ * The cost here is quiet. A renamed `data.type` is a question the gate
  * posts as plain text with nothing to click, and an answer the agent does not
  * recognize as one — both builds green, and nobody ever asked.
  */
@@ -28,7 +28,7 @@ describe("the part types", () => {
     expect(HITL_REQUEST_TYPE).toBe("https://dynamicagents.dev/hitl/request");
   });
 
-  it("names the answer a gatekeeper sends back", () => {
+  it("names the answer a gate sends back", () => {
     expect(HITL_RESPONSE_TYPE).toBe("https://dynamicagents.dev/hitl/response");
   });
 

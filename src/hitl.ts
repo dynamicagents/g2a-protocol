@@ -1,6 +1,6 @@
 /**
  * Human in the loop: how an agent asks a person something through its
- * gatekeeper, and how the answer comes back.
+ * gate, and how the answer comes back.
  *
  * A2A carries the exchange itself. A question rides a status update of the
  * task, and its answer arrives as a new message on that same task. A task may
@@ -16,7 +16,7 @@
  * A message on an open task that carries neither an answer nor an expiry part
  * is the next message of the same conversation: it joins the task, as more
  * input to the work already running. An agent that takes no such message, or
- * whose task has closed, refuses it with an A2A error, and the gatekeeper starts
+ * whose task has closed, refuses it with an A2A error, and the gate starts
  * a new task with it instead.
  *
  * Each name is a URI on a host Dynamic Agents owns, the way the claims in
@@ -26,11 +26,11 @@
  *
  * What is asked is a form: one request holds every question the agent needs
  * answered, each a kind from {@link HITL_QUESTION_KINDS}, answered together. The
- * agent says what it needs to know; how a question looks is the gatekeeper's to
+ * agent says what it needs to know; how a question looks is the gate's to
  * decide, as well as its surface allows — buttons, a modal, a numbered list.
  * Nothing here says how to render, so no field does either.
  *
- * The shapes map onto MCP elicitation's form schema, for a gatekeeper that is
+ * The shapes map onto MCP elicitation's form schema, for a gate that is
  * also an MCP client: a `choice` is a titled enum (an array of one when
  * `multiple`), a `text` a string, an `approval` a boolean beside a string, and
  * `answers` is `content`.
@@ -46,11 +46,11 @@
  */
 export const HITL_REQUEST_TYPE = "https://dynamicagents.dev/hitl/request";
 
-/** `data.type` of the part a gatekeeper sends onto the asking task with the answer. */
+/** `data.type` of the part a gate sends onto the asking task with the answer. */
 export const HITL_RESPONSE_TYPE = "https://dynamicagents.dev/hitl/response";
 
 /**
- * `data.type` of the part a gatekeeper sends onto the asking task instead of an
+ * `data.type` of the part a gate sends onto the asking task instead of an
  * answer, once nobody gave one before the question expired.
  */
 export const HITL_TIMEOUT_TYPE = "https://dynamicagents.dev/hitl/timeout";
@@ -60,7 +60,7 @@ export const HITL_TIMEOUT_TYPE = "https://dynamicagents.dev/hitl/timeout";
  * (`text`), or a yes or no on something to look at first (`approval`).
  *
  * A tuple as well as a type so a consumer can enumerate the kinds: the
- * gatekeeper's HITL contract spec maps over this list to build one question of
+ * gate's HITL contract spec maps over this list to build one question of
  * every kind. That does not cover a new kind on its own, and it does not let
  * one pass untested either: the spec builds each shape in a factory switching
  * on the kind, so adding a kind here stops that spec typechecking until the
@@ -79,7 +79,7 @@ export type HitlQuestionKind = (typeof HITL_QUESTION_KINDS)[number];
  * The option ids of an `approval`, which names no options of its own.
  *
  * The agent reads the answer by these ids, not by the labels a person saw, so a
- * gatekeeper that renders its own Approve and Reject has to send exactly these
+ * gate that renders its own Approve and Reject has to send exactly these
  * back in `optionIds`.
  */
 export const HITL_APPROVE_OPTION_ID = "approve";
@@ -106,7 +106,7 @@ export interface HitlOption {
 export interface HitlArtifact {
   /**
    * The agent's name for it, which the agent acts on when the answer comes back.
-   * A gatekeeper has no use for it.
+   * A gate has no use for it.
    */
   id: string;
   /** Where a person reads it. */
@@ -118,14 +118,14 @@ interface HitlQuestionBase {
   id: string;
   /** The question, as the person reads it. */
   prompt: string;
-  /** A word or two naming the question, for a gatekeeper short of room. */
+  /** A word or two naming the question, for a gate short of room. */
   header?: string;
 }
 
 /**
  * A pick among `options`. Typed words are always accepted too, in place of a
  * pick or beside it: the agent cannot know every answer in advance, so a
- * gatekeeper offers "something else" on every choice.
+ * gate offers "something else" on every choice.
  */
 export interface HitlChoiceQuestion extends HitlQuestionBase {
   kind: "choice";
@@ -157,7 +157,7 @@ export interface HitlRequestData {
   type: typeof HITL_REQUEST_TYPE;
   /**
    * Chosen by the agent, and unique to this request. The answer names it, and
-   * a gatekeeper sent the same id twice has been sent the same request twice.
+   * a gate sent the same id twice has been sent the same request twice.
    */
   requestId: string;
   /** Why the agent is asking, shown above the questions. */
@@ -187,7 +187,7 @@ export type HitlAnswer =
 export interface HitlResponseData {
   type: typeof HITL_RESPONSE_TYPE;
   requestId: string;
-  /** Who answered, in the gatekeeper's own terms. */
+  /** Who answered, in the gate's own terms. */
   answeredBy: string;
   answers: Record<string, HitlAnswer>;
 }

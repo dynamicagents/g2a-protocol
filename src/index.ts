@@ -1,5 +1,5 @@
 /**
- * `@dynamicagents/g2a-protocol` — the Dynamic Agents gatekeeper-to-agent wire
+ * `@dynamicagents/g2a-protocol` — the Dynamic Agents gate-to-agent wire
  * contract: the claim names, well-known paths and audience rule a token issuer
  * and an agent runtime must agree on, and the parts a human-in-the-loop
  * question travels in. No runtime, no cryptography, no dependencies.
@@ -15,11 +15,11 @@ export {
   A2A_JWS_ALG,
   IDENTITY_CLAIM,
   TENANT_CLAIM,
-  gatekeeperTokenClaims,
+  gateTokenClaims,
   readIdentityClaim,
   readTenantClaim,
-  type GatekeeperIdentity,
-  type GatekeeperTokenClaims,
+  type GateIdentity,
+  type GateTokenClaims,
   type RemoteIdentity
 } from "./claims.js";
 
