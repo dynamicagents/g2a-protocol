@@ -181,13 +181,19 @@ export type HitlAnswer =
  * The answer, as the `data` of a {@link HITL_RESPONSE_TYPE} part: one
  * {@link HitlAnswer} per question, keyed by the question's id.
  *
- * The response's `text` part carries the same answers in words, so the bound in
- * `./limits.ts` measures what a person typed.
+ * The response's `text` part carries the same answers in words, and is the
+ * answer's turn: the agent hands it to its model as it hands over any message's
+ * text. So the gate writes it as it writes every turn it sends, saying who
+ * answered the way it says who is speaking anywhere else, and the bound in
+ * `./limits.ts` measures it.
  */
 export interface HitlResponseData {
   type: typeof HITL_RESPONSE_TYPE;
   requestId: string;
-  /** Who answered, in the gate's own terms. */
+  /**
+   * Who answered, in the gate's own terms: for a record or a decision. What a
+   * model reads of who answered is in the `text` part.
+   */
   answeredBy: string;
   answers: Record<string, HitlAnswer>;
 }
