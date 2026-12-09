@@ -83,10 +83,12 @@ degraded mode. So:
 - **Bump the minor version**, with `npm version minor` rather than by hand.
   While this package is 0.x, npm reads `^0.1.0` as `0.1.x` only, so a minor bump
   is a hard break that no `npm update` picks up — someone has to type the new
-  range and notice why. Patch releases are for documentation and packaging; if a
-  release changes a string, it is not one.
+  range and notice why. If a release changes a string, it is not a patch.
+  Renaming a constant whose string stays the same is one: the build names the new
+  name, and nothing on the wire moves. The line is the `releases` skill's, installed
+  in the workspaces.
 
-  **Adding a value is a patch**, and only adding. A name no consumer spells yet
+  **Adding a value is a patch.** A name no consumer spells yet
   has no mismatch to cause, so no release of it can break one — and a patch is
   what lets both sides pick it up without either editing a range, which is the
   whole reason to prefer one here. `MAX_MESSAGE_TEXT_BYTES` shipped as 0.4.1 on
